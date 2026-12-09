@@ -5,6 +5,7 @@ import Vote from "../models/Vote.js";
 import User from "../models/User.js";
 import { optionalAuth, requireAdmin, requireAuth } from "../middleware/auth.js";
 import { validateMarketPayload } from "../utils.js";
+import { effectiveMarketStatus, marketListFilter } from "../marketVisibility.js";
 
 const router = express.Router();
 
@@ -16,6 +17,7 @@ async function attachStats(prediction, userId) {
   const userVote = userId ? votes.find((vote) => vote.userId.equals(userId)) : null;
   return {
     ...prediction.toJSON(),
+    status: effectiveMarketStatus(prediction),
     totalVotes,
     voteBreakdown: {
       yes,
@@ -29,13 +31,11 @@ async function attachStats(prediction, userId) {
 
 router.get("/", optionalAuth, async (req, res, next) => {
   try {
-    const filter = {};
-    if (["open", "closed", "resolved"].includes(req.query.status)) filter.status = req.query.status;
-    if (req.query.category) filter.category = req.query.category;
+    const filter = marketListFilter(req.query, req.user);
 
     const predictions = await Prediction.find(filter).sort({ status: 1, deadline: 1 });
     const enriched = await Promise.all(predictions.map((prediction) => attachStats(prediction, req.user?._id)));
-    const categories = await Prediction.distinct("category");
+    const categories = await Prediction.distinct("category", marketListFilter({ includeArchived: req.query.includeArchived }, req.user));
     res.json({ predictions: enriched, categories });
   } catch (err) {
     next(err);

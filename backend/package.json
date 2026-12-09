@@ -8,6 +8,7 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "test:markets": "node --test --test-isolation=none src/data/seasonMarkets.test.js",
+    "test:visibility": "node --test --test-isolation=none src/marketVisibility.test.js",
     "seed": "node src/scripts/seed.js",
     "upsert-markets": "node src/scripts/upsertMarkets.js",
     "create-admin": "node src/scripts/createAdmin.js"

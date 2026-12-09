@@ -1,0 +1,49 @@
+name: Test and deploy FuteTrends
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - run: npm run test:markets --prefix backend
+      - run: npm run test:visibility --prefix backend
+      - run: npm run test:dashboard --prefix frontend
+      - run: npm run build --prefix frontend
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          node --input-type=module <<'JS'
+          const hook = process.env.RENDER_DEPLOY_HOOK_URL;
+          if (!hook) throw new Error('RENDER_DEPLOY_HOOK_URL is missing');
+          const response = await fetch(hook, { method: 'POST', signal: AbortSignal.timeout(60000) });
+          if (!response.ok) throw new Error(`Render deploy trigger failed: HTTP ${response.status}`);
+          console.log('Render deployment requested.');
+          JS
+      - name: Verify live revision and public market retention
+        env:
+          EXPECTED_REVISION: ${{ github.sha }}
+          API_URL: https://futetrends.onrender.com
+        run: node backend/src/scripts/verifyDeployment.js

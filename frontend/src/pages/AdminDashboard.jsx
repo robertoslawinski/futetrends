@@ -8,7 +8,7 @@ export default function AdminDashboard() {
   const [success, setSuccess] = useState("");
 
   function load() {
-    api.get("/api/predictions").then(({ data }) => setMarkets(data.predictions)).catch((err) => setError(errorMessage(err)));
+    api.get("/api/predictions", { params: { includeArchived: true } }).then(({ data }) => setMarkets(data.predictions)).catch((err) => setError(errorMessage(err)));
   }
 
   useEffect(load, []);

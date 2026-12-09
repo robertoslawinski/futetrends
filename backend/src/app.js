@@ -11,6 +11,7 @@ import footballRoutes from "./routes/football.js";
 import { seedIfEmpty } from "./scripts/seedIfEmpty.js";
 import { upsertSeedMarkets } from "./scripts/upsertSeedMarkets.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
+import { MARKET_RETENTION_DAYS } from "./marketVisibility.js";
 
 const app = express();
 function normalizeOrigin(origin) {
@@ -40,7 +41,12 @@ app.use(express.json({ limit: "1mb" }));
 app.use(morgan("dev"));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }));
 
-app.get("/health", (_req, res) => res.json({ ok: true, name: "FuteTrends API" }));
+app.get("/health", (_req, res) => res.json({
+  ok: true,
+  name: "FuteTrends API",
+  revision: process.env.RENDER_GIT_COMMIT || null,
+  marketRetentionDays: MARKET_RETENTION_DAYS
+}));
 app.post("/admin/seed", async (req, res, next) => {
   try {
     if (!process.env.SEED_TOKEN || req.headers["x-seed-token"] !== process.env.SEED_TOKEN) {

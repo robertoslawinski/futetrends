@@ -112,6 +112,22 @@ If `APIFOOTBALL_API_KEY` is not configured, `/api/football/intelligence` returns
 
 ## Deployment
 
+Pushes to `main` run `.github/workflows/deploy.yml`: market tests, visibility tests,
+dashboard tests and the frontend build must pass before the Render deploy hook runs.
+The repository secret `RENDER_DEPLOY_HOOK_URL` holds the existing Render service's
+private hook. No approval environment is required. Render's native Auto-Deploy is
+off to avoid deploying before tests or starting duplicate builds; GitHub Actions
+is the automatic deployment trigger. Netlify keeps its Git-based frontend deploy.
+The workflow waits for `/health` to report the pushed commit and checks that the
+public API contains the upcoming weekly markets and hides archived markets.
+
+Public market lists automatically hide questions seven days after their deadline,
+including from category filters. Expired questions appear as closed immediately.
+This does not delete database records, votes or results: user history, direct links
+and ranking remain intact. Authenticated admins use `includeArchived=true` to view
+all records for resolution and support. This policy runs on every API read and
+does not depend on a scheduler, a deploy, or the user's computer remaining on.
+
 ### Backend on Render
 
 Create a Render Web Service from `backend`.
