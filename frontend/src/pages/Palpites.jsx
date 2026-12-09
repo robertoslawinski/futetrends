@@ -6,7 +6,8 @@ const currentCategories = new Set([
   "Brasileirão 2026",
   "Libertadores 2026",
   "Copa do Brasil 2026",
-  "Copa do Brasil Feminina 2026"
+  "Copa do Brasil Feminina 2026",
+  "Copa Intercontinental 2026"
 ]);
 
 export default function Palpites() {
@@ -70,7 +71,11 @@ export default function Palpites() {
           {visibleMarkets.map((market) => <MarketCard market={market} key={market._id} />)}
         </div>
       ) : (
-        <div className="empty">Nenhum palpite encontrado para esses filtros.</div>
+        <div className="empty">
+          {status === "open" && !search.trim() && !category
+            ? "Nenhum palpite aberto no momento. Novas perguntas serão publicadas conforme os próximos jogos forem confirmados."
+            : "Nenhum palpite encontrado para esses filtros."}
+        </div>
       )}
     </div>
   );
