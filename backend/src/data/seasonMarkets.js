@@ -1,45 +1,45 @@
 const deadlineBeforeKickoff = (iso) => new Date(Date.parse(iso) - 60 * 60 * 1000).toISOString();
 
-// Agenda conferida em 09/12/2026: FIFA e calendário oficial do Palmeiras.
-// https://www.palmeiras.com.br/noticias/palmeiras-x-toluca-mex-informacoes-estatisticas-e-curiosidades/
-// A CBF confirma a participação do Palmeiras no Intercontinental após a Libertadores.
-// Não antecipar adversário de 12/12: depende do resultado de Palmeiras x Toluca.
-const intercontinentalSource = "FIFA — https://www.fifa.com/pt/articles/palmeiras-toluca-previa-informacoes-derbi-das-americas-2026";
-const kickoff = "2026-12-09T14:00:00-03:00";
+// Agenda conferida em 11/12/2026: FIFA, CBF e calendário oficial do Palmeiras.
+// https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/palmeiras-bate-toluca-e-avanca-na-copa-internacional-da-fifa
+// https://www.palmeiras.com.br/calendario/
+// Final de 16/12 não incluída: a classificação do Palmeiras ainda depende deste jogo.
+const intercontinentalSource = "FIFA — https://www.fifa.com/pt/tournaments/mens/intercontinentalcup/2026/articles/palmeiras-mamelodi-sundowns-copa-intercontinental-previa";
+const kickoff = "2026-12-12T14:00:00-03:00";
 const reschedulingCriteria = "Em caso de adiamento, aguardar a partida. Cancelamento definitivo sem resultado oficial resolve NÃO.";
 const regulationTimeCriteria = "Considerar somente os 90 minutos e acréscimos, conforme o resultado oficial da FIFA. Excluir eventual prorrogação e desempate por pênaltis.";
-const description = "Palmeiras x Toluca, em 09/12 às 14h de Brasília, no Jassim Bin Hamad, em Doha, pelo Dérbi das Américas.";
+const description = "Palmeiras x Mamelodi Sundowns, em 12/12 às 14h de Brasília, no Jassim Bin Hamad, em Doha, pela Copa Challenger.";
 
 export const seasonMarkets = [
   {
-    title: "O Palmeiras avança contra o Toluca em 09/12?",
+    title: "O Palmeiras avança contra o Mamelodi Sundowns em 12/12?",
     description,
     category: "Copa Intercontinental 2026",
     deadline: deadlineBeforeKickoff(kickoff),
     resolutionSource: intercontinentalSource,
-    resolutionCriteria: `Resolver SIM se a FIFA confirmar o Palmeiras como vencedor do Dérbi das Américas contra o Toluca e classificado à Copa Challenger, incluindo eventual prorrogação e desempate por pênaltis. Classificação do Toluca resolve NÃO. ${reschedulingCriteria}`,
+    resolutionCriteria: `Resolver SIM se a FIFA confirmar o Palmeiras como vencedor da Copa Challenger contra o Mamelodi Sundowns e classificado à final da Copa Intercontinental, incluindo eventual prorrogação e desempate por pênaltis. Classificação do Mamelodi Sundowns resolve NÃO. ${reschedulingCriteria}`,
     pointsValue: 150
   },
   {
-    title: "O Palmeiras vence o Toluca nos 90 minutos em 09/12?",
+    title: "O Palmeiras vence o Mamelodi Sundowns nos 90 minutos em 12/12?",
     description,
     category: "Copa Intercontinental 2026",
     deadline: deadlineBeforeKickoff(kickoff),
     resolutionSource: intercontinentalSource,
-    resolutionCriteria: `Resolver SIM se o Palmeiras vencer o Toluca no tempo normal. Empate ou derrota resolve NÃO. ${regulationTimeCriteria} ${reschedulingCriteria}`,
+    resolutionCriteria: `Resolver SIM se o Palmeiras vencer o Mamelodi Sundowns no tempo normal. Empate ou derrota resolve NÃO. ${regulationTimeCriteria} ${reschedulingCriteria}`,
     pointsValue: 140
   },
   {
-    title: "Palmeiras e Toluca empatam nos 90 minutos em 09/12?",
+    title: "Palmeiras e Mamelodi Sundowns empatam nos 90 minutos em 12/12?",
     description,
     category: "Copa Intercontinental 2026",
     deadline: deadlineBeforeKickoff(kickoff),
     resolutionSource: intercontinentalSource,
-    resolutionCriteria: `Resolver SIM se Palmeiras e Toluca terminarem o tempo normal com o mesmo número de gols. Vitória de qualquer equipe resolve NÃO. ${regulationTimeCriteria} ${reschedulingCriteria}`,
+    resolutionCriteria: `Resolver SIM se Palmeiras e Mamelodi Sundowns terminarem o tempo normal com o mesmo número de gols. Vitória de qualquer equipe resolve NÃO. ${regulationTimeCriteria} ${reschedulingCriteria}`,
     pointsValue: 140
   },
   {
-    title: "Palmeiras e Toluca terão gols dos dois times em 09/12?",
+    title: "Palmeiras e Mamelodi Sundowns terão gols dos dois times em 12/12?",
     description,
     category: "Copa Intercontinental 2026",
     deadline: deadlineBeforeKickoff(kickoff),
@@ -48,7 +48,7 @@ export const seasonMarkets = [
     pointsValue: 130
   },
   {
-    title: "Palmeiras x Toluca terá ao menos 3 gols em 09/12?",
+    title: "Palmeiras x Mamelodi Sundowns terá ao menos 3 gols em 12/12?",
     description,
     category: "Copa Intercontinental 2026",
     deadline: deadlineBeforeKickoff(kickoff),
