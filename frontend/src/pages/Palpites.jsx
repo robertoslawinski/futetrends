@@ -7,7 +7,8 @@ const currentCategories = new Set([
   "Libertadores 2026",
   "Copa do Brasil 2026",
   "Copa do Brasil Feminina 2026",
-  "Copa Intercontinental 2026"
+  "Copa Intercontinental 2026",
+  "Paulista Feminino 2026"
 ]);
 
 export default function Palpites() {
